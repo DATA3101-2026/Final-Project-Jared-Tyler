@@ -18,4 +18,16 @@ CleanQualityData <- function() {
 
 CleanExportsData <- function() {
 	raw_exports <- read_csv('./data/raw/Coffee_Exports.csv')
+	
+	clean_exports <- raw_exports |> 
+		# filter(Species %in% c('A', 'A/R')) |> 
+		rename(AmountExported = Mar23.Feb24) |> 
+		select(Country, AmountExported) |> 
+		drop_na() |> 
+		mutate(Country = replace_values(Country,
+			'Viet Nam' ~ 'Vietnam',
+			"Côte d'Ivoire" ~ 'Cote dIvoire',
+		))
+	
+	write.csv(clean_exports, './data/clean/Coffee_Exports.csv', row.names = FALSE)
 }
