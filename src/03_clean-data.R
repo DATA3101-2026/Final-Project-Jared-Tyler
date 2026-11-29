@@ -3,13 +3,19 @@ library(tidyverse)
 
 Score_Cols <- c('Aroma', 'Flavor', 'Aftertaste', 'Acidity', 'Body', 'Balance', 'Uniformity', 'CleanCup', 'Sweetness')
 
-raw_quality <- read_csv("./data/raw/Coffee_Qlty.csv")
+CleanQualityData <- function() {
+	raw_quality <- read_csv("./data/raw/Coffee_Qlty.csv")
+	
+	clean_quality <- raw_quality |>
+		filter(Species == 'Arabica') |> 
+		rename(Continent = Continent.of.Origin, Country = Country.of.Origin, CleanCup = Clean.Cup) |> 
+		rename_with(\(col) str_c("Score.", col), all_of(Score_Cols)) |>
+		select(Continent, Country, Variety, starts_with('Score.')) |>
+		mutate(Overall = rowMeans(pick(starts_with('Score.'))), .after = Variety)
+	
+	write.csv(clean_quality, './data/clean/Coffee_Qlty.csv', row.names = FALSE)
+}
 
-clean_quality <- raw_quality |>
-	filter(Species == 'Arabica') |> 
-	rename(Continent = Continent.of.Origin, Country = Country.of.Origin, CleanCup = Clean.Cup) |> 
-	rename_with(\(col) str_c("Score.", col), all_of(Score_Cols)) |>
-	select(Continent, Country, Variety, starts_with('Score.')) |>
-	mutate(Overall = rowMeans(pick(starts_with('Score.'))), .after = Variety)
-
-write.csv(clean_quality, './data/clean/Coffee_Qlty.csv', row.names = FALSE)
+CleanExportsData <- function() {
+	raw_exports <- read_csv('./data/raw/Coffee_Exports.csv')
+}
