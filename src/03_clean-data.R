@@ -1,6 +1,8 @@
 library(dplyr)
 library(tidyverse)
 
+# TODO create ./data/clean directory if not exists
+
 CleanQualityData <- function() {
 	raw_quality <- read_csv("./data/raw/Coffee_Qlty.csv")
 	

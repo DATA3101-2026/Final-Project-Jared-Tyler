@@ -1,5 +1,7 @@
 library(RKaggle)
 
+# TODO create ./data/raw directory if not exists
+
 FetchQualityData <- function() {
 	all_CQI_datasets <- RKaggle::get_dataset('adampq/coffee-quality-with-locations-of-origin')
 	write.csv(all_CQI_datasets$Coffee_Qlty, './data/raw/Coffee_Qlty.csv', row.names = FALSE)
@@ -7,7 +9,7 @@ FetchQualityData <- function() {
 
 ParseExportsData <- function() {
 	# Copy & Paste table of countries and quantities from PDF before reading this file!
-	dirty_exports <- read_file('./data/raw/Coffee_Exports.txt')
+	dirty_exports <- read_file('./data/.do_not_delete/Coffee_Exports.txt')
 	
 	all_lines <- strsplit(dirty_exports, '\n')[[1]]
 	raw_exports <- all_lines |> 
