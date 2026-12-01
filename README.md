@@ -1,72 +1,61 @@
-# Final-Project
+# Jared Tyler's Final Project for DATA 3101
 
-This repo serves as a template for how to structure your final project and submissions. 
+## Purpose
 
-The repository works in two ways:
-
-1) Templates for project submissions can be found here at each stage.
-2) The directories for data and AI logs are set up so that they can also be updated within your git repo.
-
-
-### How to set up your Final Project repository
-
-When you are presenting your project to your peers for testing the code, or potentially using it as a reference for future work / school opportunities, you probably won't want others to have to sift through all the other practice code you've been developing through this term!
-
-Because of that, this repository has been set up as a template. That means that you are going to be creating a new repository for your final project within the DATA3101 organization. Here's the instructions:
-
-1) Navigate to the Final-Project repository in the Data3101 Organization
-2) To the right of the "Star" button above the file list, there's a new button titled `Use this template`. Click 'Create a New Repository`. This will take you to a new window.
-3) Select 'DATA3101-2026` as the repository owner
-4) Type in your repository name with the format as *Final-Project-FirstName-LastName* (replacing the names with your name).
-5) Choose repository visibility. If you want this to be moved to your personal GitHub profile later (making sure that you control how it exists past the class end date), make sure it is visible as `public` so that you can bring it out of our class' organization page.
-6) Click `Create repository from template`
-
-Voila! You now have created a second repository in this class.
-
-Later on, you will have to clone your new repo to your local computer, so that you can update your work and push it back up to GitHub. As a refresher, I'll add in the cloning instructions into this README. But before we walk through that, let's make sure your computer will be set up so that it's really clear for you what you are working on each time you open R.
-
-### Reducing git commit confusion
-
-Here's a couple tips for how to not confuse future commits between assignments, live coding sessions, and your final project:
-
-- When you clone your new repo to your computer, DO NOT save it within the `.RProj` folder you are using for your class repo.
-- Instead, clone it to the parent directory above the repo. Here's a picture to show what I've done in my example.
-
-![Image showing where you might want to save your repository to avoid confusion.](./images/RepoOrganization.png)
-
-The image above shows how I've organized my files in the folder I use to keep track of all things DATA3101.
-
-- The DATA3101 folder on the left keeps me organized with the class I'm teaching
-- Inside, you can see the admin folder I've been using to keep track of things in the class
-  - For example: my Assignment-Docs folder is connected to the Assignment-Docs you've referenced before for previous assignments in our GitHub organization!
-  - The actual scripts and other things I do in this class have been saved in the `Code` subfolder instead
-- In `Code/` you can see where I've created two coding repositories. 
-    - `R_Project_3101` is what I used to test initial cloning or forking problems people may have had in Assignments 1 & 3. I also save my live coding things in there, but keep this repo local so that I don't confuse course development with what we do together
-    - `Final-Project` is the folder that I used to create the repo template for **your** final projects!
-    - Each of the two subfolders within `Code` (`R_Project_3101` and `Final-Project`) were initially cloned from GitHub. 
-
-You don't have to organize your course documents in exactly the same way I have been, if you have your own system that's fine! Here is how you can reduce confusion though for future coding sessions and project development.
-
-1. Once you've cloned your new Final Project repository to your computer, open a new RStudio session
-2. Select `File > New Project`
-3. Click `Use Existing Directory` in the New Project window
-
-You now have a new RProject that should work the same as your existing Project.
-
-#### Housekeeping Tips
-
-Whenever you are starting a new coding session, make sure you have opened the RProject you intend to work on. For instance, don't expect your live coding to update and commit cleanly in your original class repository if you were updating it in your Final Project repository!
-
-Always save your file, and commit it when you are ending a coding or writing session.
-
-Push your commits often! If you make mistakes (we're all human, it happens), this means you can see exactly where you may have accidently saved a file in the wrong folder.
+The purpose of this project was to examine whether or not there is a relationship between the **"quality" indicators**
+of coffee, standardized by the Coffee Quality Institute (CQI), and the worldwide **popularity** of those same coffees.
+I had originally wanted to explore this using coffee varietals, but was unable to find adequate data sources.  Instead,
+I am using the amount of coffee _exported_ from a given country as the "popularity" of that country's coffee, then
+comparing it with the average of that country's coffee quality indicators.
 
 
+## Instructions to Run this Project
+
+1. Clone this repository.
+2. Open `Final-Project.Rproj` in RStudio as a _New Session_.
+3. Open the file `main.R`.
+4. "Source" the entire file, either:
+   - from the top menu: Code > Source
+   - or by running `source("main.R")` in your Console pane
+   - or by using the keyboard shortcut:
+      - Windows: Ctrl+Shift+S
+      - Mac: Cmd+Shift+S
+   - or however else you'd like, if you prefer another way!
+
+**That should be it!**
+
+It should automatically install any packages you don't have, then clean the raw data and generate the plot.  You can
+find the freshly clean data under `data/clean/` and the plot(s) under `images/`.
 
 
+## Results
+
+![bar plot of Exports and Overall Score for each Country](./images/Exports-vs-OverallScore.png)
+Caption: A bar plot with two vertical axes, showing Amount of Coffee Exported on the left axis and Overall Quality on
+the right axis, for each Country listed along the x-axis.  As we can see, there is no discernable relationship.
 
 
+## Ethics
+My first data source was accessed under a Creative Commons BY-SA 4.0 license.
+
+I was unable to find a clear license for my second data source (ICO), but it was provided with free & public access on
+their website (detailed below), while indicating that "paying subscribers" gain access to _more_ detailed information.
+
+None of my data sources include personal data of any kind.
 
 
+## Data Source Overview
 
+Only two data sources were ultimately used for this project:
 
+1. **Coffee Quality with Locations of Origin** by RealDealAdamP on Kaggle
+   - direct link: https://www.kaggle.com/datasets/adampq/coffee-quality-with-locations-of-origin
+   - originally scraped from CQI's https://database.coffeeinstitute.org
+   - downloaded for this project using Kaggle's API: `RKaggle`
+   - saved to `data/raw/Coffee_Qlty.csv`
+2. **Exports of coffee by exporting countries** by the International Coffee Organization (ICO)
+   - direct link to PDF: https://ico.org/documents/prices/MTS-0324_T1.pdf
+   - discoverable by following the link near the bottom of: https://ico.org/resources/public-market-information
+   - downloaded PDF to `data/.do_not_delete/Coffee_Exports_Feb2024.pdf`, as it is hard to replace
+   - the data table in the PDF was copied & pasted into `data/.do_not_delete/Coffee_Exports.txt`, as it is also hard to regenerate exactly, but this txt file is intended to be as close to the original source data & as unprocessed as possible
+   - during the `02_fetch-raw-data` step, this "unrecoverable" txt file is then processed to become `data/raw/Coffee_Exports.csv`, allowing the "raw" CSV to be deleted & regenerated on a whim
