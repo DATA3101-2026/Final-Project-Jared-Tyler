@@ -2,6 +2,8 @@ library(dplyr)
 library(ggplot2)
 library(tidyverse)
 
+if (!dir.exists('./images')) dir.create('./images', recursive = TRUE)
+
 quality <- read_csv("./data/clean/Coffee_Qlty__by_Country.csv")
 exports <- read_csv('./data/clean/Coffee_Exports.csv')
 

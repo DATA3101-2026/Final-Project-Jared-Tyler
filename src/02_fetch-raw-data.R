@@ -1,6 +1,6 @@
 library(RKaggle)
 
-# TODO create ./data/raw directory if not exists
+if (!dir.exists('./data/raw')) dir.create('./data/raw', recursive = TRUE)
 
 FetchQualityData <- function() {
 	all_CQI_datasets <- RKaggle::get_dataset('adampq/coffee-quality-with-locations-of-origin')
