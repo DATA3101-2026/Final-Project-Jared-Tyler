@@ -1,7 +1,7 @@
 library(dplyr)
 library(tidyverse)
 
-quality <- read_csv("./data/clean/Coffee_Qlty.csv")
+quality <- read_csv("./data/clean/Coffee_Qlty__by_Country.csv")
 
 # Make sure there aren't any NA values disturbing the mean
 quality |> summarise(across(starts_with('Score.'), mean))

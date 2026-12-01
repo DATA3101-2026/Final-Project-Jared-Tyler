@@ -14,10 +14,17 @@ CleanQualityData <- function() {
 		select(Continent, Country, Variety, starts_with('Score.')) |>
 		mutate(Overall = rowMeans(pick(starts_with('Score.'))), .after = Variety)
 	
-	# Only do this if you're filtering/grouping by region, not by variety.
-	clean_quality <- clean_quality |> drop_na(Continent, Country)
+	# Only need Continent/Country to be valid (not NA) when analyzing by region
+	clean_quality_by_country <- clean_quality |> 
+		drop_na(Continent, Country) |> 
+		select(Continent, Country, Overall, starts_with('Score.'))
+	write.csv(clean_quality_by_country, './data/clean/Coffee_Qlty__by_Country.csv', row.names = FALSE)
 	
-	write.csv(clean_quality, './data/clean/Coffee_Qlty.csv', row.names = FALSE)
+	# Only need Variety to be valid & meaningful (not NA or 'Other') when analyzing by varietal
+	clean_quality_by_varietal <- clean_quality |>
+		filter(!is.na(Variety), Variety != 'Other') |> 
+		select(Variety, Overall, starts_with('Score.'))
+	write.csv(clean_quality_by_varietal, './data/clean/Coffee_Qlty__by_Variety.csv', row.names = FALSE)
 }
 
 CleanExportsData <- function() {
